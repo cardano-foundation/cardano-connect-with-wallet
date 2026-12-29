@@ -178,7 +178,11 @@ function useCardano(props?: { limitNetwork?: NetworkType }) {
   const signMessage = useCallback(
     async (
       message: string,
-      onSignMessage?: (signature: string, key: string | undefined) => void,
+      onSignMessage?: (
+        signature: string,
+        key: string | undefined,
+        signingAddress?: string
+      ) => void,
       onSignError?: (error: Error) => void
     ) => {
       Wallet.signMessage(message, onSignMessage, onSignError);

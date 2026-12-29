@@ -72,8 +72,10 @@ Wallet.getInstalledWalletExtensions(supportedWallets?: Array<string>): Array<str
 Wallet.getRewardAddresses(): Promise<any>;
 
 // sign a message
-Wallet.signMessage(message: string, onSignMessage?: (signature: string, key: string | undefined) => void, onSignError?: (error: Error) => void, limitNetwork?: NetworkType): Promise<void>;
+Wallet.signMessage(message: string, onSignMessage?: (signature: string, key: string | undefined, signingAddress?: string) => void, onSignError?: (error: Error) => void, limitNetwork?: NetworkType): Promise<void>;
 ```
+
+`signingAddress` is the bech32 reward address the wallet was asked to sign with. It is reported by the client and is not a proof of identity: always verify the signature on your backend and compare the expected address with the one in the protected header of the COSE signature.
 
 ### Mobile Wallet Support
 
