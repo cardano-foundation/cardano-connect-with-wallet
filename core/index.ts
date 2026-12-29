@@ -439,25 +439,26 @@ class Wallet {
 
               setValuesAsync();
 
-              this.stakeAddressObserver.set(bech32Address);
-              this.enabledWalletObserver.set(walletName);
-              this.enabledObserver.set(true);
-              this.isConnected.set(true);
+              const lastConnectedWallet =
+                walletName === 'typhoncip30' ? 'typhon' : walletName;
 
-              if (walletName === 'typhoncip30') {
-                window.localStorage.setItem(
-                  'cf-last-connected-wallet',
-                  'typhon',
-                );
-                this.lastConnectedWallet.set('typhon');
-              } else {
-                window.localStorage.setItem(
-                  'cf-last-connected-wallet',
-                  walletName,
-                );
-                this.lastConnectedWallet.set(walletName);
-              }
+              window.localStorage.setItem(
+                'cf-last-connected-wallet',
+                lastConnectedWallet,
+              );
               window.localStorage.setItem('cf-wallet-connected', String(true));
+
+              // Observers run synchronously and may call back into Wallet (e.g.
+              // signMessage). Commit the whole session before notifying any of
+              // them, otherwise they could reach the previously connected wallet.
+              const notifications = [
+                this.stakeAddressObserver.commit(bech32Address),
+                this.enabledWalletObserver.commit(walletName),
+                this.enabledObserver.commit(true),
+                this.isConnected.commit(true),
+                this.lastConnectedWallet.commit(lastConnectedWallet),
+              ];
+              notifications.forEach((notify) => notify());
 
               window.dispatchEvent(new Event('storage'));
             } catch (error) {
@@ -571,7 +572,11 @@ class Wallet {
 
   static async signMessage(
     message: string,
-    onSignMessage?: (signature: string, key: string | undefined) => void,
+    onSignMessage?: (
+      signature: string,
+      key: string | undefined,
+      signingAddress?: string,
+    ) => void,
     onSignError?: (error: Error) => void,
     limitNetwork?: NetworkType,
   ) {
@@ -611,7 +616,7 @@ class Wallet {
           const dataSignature = await api.signData(hexAddress, hexMessage);
           if (typeof onSignMessage === 'function') {
             const { signature, key } = dataSignature;
-            onSignMessage(signature, key);
+            onSignMessage(signature, key, decodeHexAddress(hexAddress));
           }
         } catch (error) {
           if (typeof onSignError === 'function') {

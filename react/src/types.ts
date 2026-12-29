@@ -34,7 +34,11 @@ export type ConnectWalletButtonProps = {
   extensions?: Array<number>;
   onConnect?: (walletName: string) => void;
   onDisconnect?: () => void;
-  onSignMessage?: (signature: string, key: string | undefined) => void;
+  onSignMessage?: (
+    signature: string,
+    key: string | undefined,
+    signingAddress?: string
+  ) => void;
   onStakeAddressClick?: (stakeAddress: string) => void;
   onConnectError?: (walletName: string, error: Error, level?: 'error' | 'warn') => void;
 };

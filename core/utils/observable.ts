@@ -24,12 +24,23 @@ class Observable<T> {
   }
 
   set(value: T): void {
-    if (this.value === value) return;
+    this.commit(value)();
+  }
+
+  /**
+   * Updates the value without notifying the observers and returns a function
+   * that does. This allows to update several observables that belong together
+   * before any observer runs, so observers never see a partially updated state.
+   */
+  commit(value: T): () => void {
+    if (this.value === value) return () => {};
     this.value = value;
 
-    for (const observer of this.observers) {
-      observer(this.value);
-    }
+    return () => {
+      for (const observer of this.observers) {
+        observer(this.value);
+      }
+    };
   }
 }
 

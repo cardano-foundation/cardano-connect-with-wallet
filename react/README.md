@@ -58,7 +58,7 @@ import { ConnectWalletButton } from '@cardano-foundation/cardano-connect-with-wa
 | `customCSS` | `string` | — | Extra CSS applied to the outer wrapper |
 | `onConnect` | `(walletName: string) => void` | — | Called after a successful connection |
 | `onDisconnect` | `() => void` | — | Called after disconnect |
-| `onSignMessage` | `(signature, key) => void` | — | Called after a successful message signature |
+| `onSignMessage` | `(signature, key, signingAddress) => void` | — | Called after a successful message signature |
 | `onConnectError` | `(walletName, error, level) => void` | `alert` | Called when connection fails |
 
 ### ConnectWalletList
@@ -114,8 +114,12 @@ await connect('eternl', onSuccess, onError, [{ cip: 95 }]);
 disconnect();
 
 // Sign a message (CIP-8)
-signMessage('Hello Cardano', (signature, key) => console.log(signature));
+signMessage('Hello Cardano', (signature, key, signingAddress) =>
+  console.log(signature, signingAddress)
+);
 ```
+
+`signingAddress` is the bech32 reward address the wallet was asked to sign with. It is reported by the client and is not a proof of identity: always verify the signature on your backend and compare the expected address with the one in the protected header of the COSE signature.
 
 ## 📱 Mobile Wallets
 
