@@ -73,9 +73,40 @@ Wallet.getRewardAddresses(): Promise<any>;
 
 // sign a message
 Wallet.signMessage(message: string, onSignMessage?: (signature: string, key: string | undefined, signingAddress?: string) => void, onSignError?: (error: Error) => void, limitNetwork?: NetworkType): Promise<void>;
+
+// sign and submit a transaction (hex-encoded CBOR)
+Wallet.signTx(tx: string, partialSign?: boolean): Promise<string>;
+Wallet.submitTx(tx: string): Promise<string>;
+
+// the full CIP-30 API of the connected wallet
+Wallet.getApi(): Promise<WalletApi>;
 ```
 
 `signingAddress` is the bech32 reward address the wallet was asked to sign with. It is reported by the client and is not a proof of identity: always verify the signature on your backend and compare the expected address with the one in the protected header of the COSE signature.
+
+### Transactions and the full CIP-30 API
+
+`Wallet.getApi()` returns the [CIP-30](https://cips.cardano.org/cip/CIP-0030) API object of the connected wallet. Use it for everything that has no helper of its own, or pass it to a transaction library that accepts a CIP-30 API. The types follow the CIP-30 text, so libraries with their own CIP-30 types may need a cast. Extensions requested in `Wallet.connect` are available under their namespace.
+
+```ts
+const api = await Wallet.getApi();
+
+const utxos = await api.getUtxos();
+const changeAddress = await api.getChangeAddress(); // hex-encoded
+const dRepKey = await api.cip95?.getPubDRepKey(); // requires the CIP-95 extension
+```
+
+`Wallet.signTx` and `Wallet.submitTx` are shortcuts for the same calls:
+
+```ts
+const witnessSet = await Wallet.signTx(unsignedTx);
+
+// The wallet returns only the witness set. Merge it into the transaction
+// with your transaction library before submitting it.
+const txId = await Wallet.submitTx(signedTx);
+```
+
+All three reject with a `WalletNotConnectedError` if no wallet is connected. Errors from the wallet itself, for example when the user declines, are passed on unchanged. CIP-30 defines them as `{ code, info }` objects, so `error instanceof Error` is usually `false`.
 
 ### Mobile Wallet Support
 
@@ -164,6 +195,7 @@ import {
   WrongNetworkTypeError,
   WalletNotCip30CompatibleError,
   WalletNotInstalledError,
+  WalletNotConnectedError,
   WalletExtensionNotFoundError,
   ExtensionNotInjectedError,
   EnablementFailedError,
@@ -187,6 +219,8 @@ import {
   NetworkType,           // MAINNET | TESTNET
   UnavailableWalletVisibility,
   Extension,             // { cip: number }
+  Cip30Api,             // full CIP-30 API
+  WalletApi,            // CIP-30 API plus the enabled extension namespaces
   Cip95Api,             // governance extension (CIP-95)
   Cip103Api,            // bulk transaction signing (CIP-103)
 } from '@cardano-foundation/cardano-connect-with-wallet-core';

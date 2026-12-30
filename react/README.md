@@ -105,6 +105,9 @@ const {
   connect,
   disconnect,
   signMessage,
+  signTx,
+  submitTx,
+  getApi,
 } = useCardano({ limitNetwork: NetworkType.MAINNET });
 
 // Connect by wallet name
@@ -117,7 +120,17 @@ disconnect();
 signMessage('Hello Cardano', (signature, key, signingAddress) =>
   console.log(signature, signingAddress)
 );
+
+// Sign and submit a transaction (hex-encoded CBOR)
+const witnessSet = await signTx(unsignedTx);
+const txId = await submitTx(signedTx);
+
+// Full CIP-30 API of the connected wallet
+const api = await getApi();
+const utxos = await api.getUtxos();
 ```
+
+`signTx` returns only the witness set. Merge it into the transaction with your transaction library before you submit it. `signTx`, `submitTx` and `getApi` reject if no wallet is connected, and errors from the wallet are passed on unchanged.
 
 `signingAddress` is the bech32 reward address the wallet was asked to sign with. It is reported by the client and is not a proof of identity: always verify the signature on your backend and compare the expected address with the one in the protected header of the COSE signature.
 

@@ -190,6 +190,15 @@ function useCardano(props?: { limitNetwork?: NetworkType }) {
     [isEnabled, enabledWallet, limitNetwork]
   );
 
+  const getApi = useCallback(() => Wallet.getApi(), []);
+
+  const signTx = useCallback(
+    (tx: string, partialSign?: boolean) => Wallet.signTx(tx, partialSign),
+    []
+  );
+
+  const submitTx = useCallback((tx: string) => Wallet.submitTx(tx), []);
+
   const connect = useCallback(
     async (
       walletName: string,
@@ -233,6 +242,9 @@ function useCardano(props?: { limitNetwork?: NetworkType }) {
     usedAddresses,
     unusedAddresses,
     signMessage,
+    getApi,
+    signTx,
+    submitTx,
     connect,
     disconnect,
     installedExtensions,

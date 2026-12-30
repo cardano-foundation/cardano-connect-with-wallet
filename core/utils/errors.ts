@@ -52,6 +52,13 @@ export class WalletNotInstalledError extends Error {
   }
 }
 
+export class WalletNotConnectedError extends Error {
+  constructor() {
+    super('No wallet is connected. Please connect a wallet first.');
+    this.name = 'WalletNotConnectedError';
+  }
+}
+
 export class WalletExtensionNotFoundError extends Error {
   constructor(walletname: string) {
     const message = `${capitalize(
