@@ -184,4 +184,17 @@ describe('signMessage', () => {
       decodeHexAddress(ADDRESS_B),
     );
   });
+
+  it.each([
+    ['a line break', 'a\nb', '610a62'],
+    ['an accent', 'é', 'c3a9'],
+    ['Greek letters', 'Γειά', 'ce93ceb5ceb9ceac'],
+    ['an emoji', '🎉', 'f09f8e89'],
+  ])('encodes %s as UTF-8', async (_name, message, payload) => {
+    await connect('walletb');
+
+    await Wallet.signMessage(message);
+
+    expect(walletb.api.signData).toHaveBeenCalledWith(ADDRESS_B, payload);
+  });
 });

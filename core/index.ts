@@ -608,10 +608,7 @@ class Wallet {
       }
       if (hexAddresses.length > 0) {
         const hexAddress = hexAddresses[0];
-        let hexMessage = '';
-        for (var i = 0, l = message.length; i < l; i++) {
-          hexMessage += message.charCodeAt(i).toString(16);
-        }
+        const hexMessage = Buffer.from(message, 'utf8').toString('hex');
         try {
           const dataSignature = await api.signData(hexAddress, hexMessage);
           if (typeof onSignMessage === 'function') {
