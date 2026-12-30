@@ -35,10 +35,7 @@ const ConnectWalletButton = ({
   disabled,
   message,
   supportedWallets = [
-    'Flint',
-    'Nami',
     'Eternl',
-    'Yoroi',
     'TyphonCip30',
     'NuFi',
     'Lace',

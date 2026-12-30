@@ -1,5 +1,4 @@
 import { UnavailableWalletVisibility } from '../types';
-import { getWalletConfig } from '../wallets';
 
 export const formatSupportedWallets = (supportedWallets: Array<String>) => {
   if (supportedWallets.length > 1) {
@@ -54,12 +53,7 @@ export const estimateAvailableWallets = (
     ]),
   );
 
-  // Never offer a closed wallet to someone who would have to install it first.
-  return availableWallets.filter(
-    (wallet) =>
-      !getWalletConfig(wallet)?.retired ||
-      installedExtensions.includes(wallet.toLowerCase()),
-  );
+  return availableWallets;
 };
 
 export class InjectWalletListener {

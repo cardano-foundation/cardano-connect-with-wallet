@@ -22,18 +22,13 @@
  * | `playStoreUrl`         | –        | Google Play Store URL for the mobile app                         |
  * | `appStoreUrl`          | –        | Apple App Store URL for the mobile app                           |
  * | `hasCIP158Support`     | –        | `true` if the wallet supports CIP-158 in-app browser deep links  |
- * | `mobileDeepLinkPrefix` | –        | Custom deep-link prefix (legacy Flint-style); appended with the  |
+ * | `mobileDeepLinkPrefix` | –        | Custom deep-link prefix; appended with the                       |
  * |                        |          | percent-encoded current page URL                                  |
- * | `retired`              | –        | `true` if the wallet has closed; it is then only listed for users |
- * |                        |          | who still have it installed                                       |
  */
 
 import {
-  flintIcon,
-  yoroiIcon,
   eternlIcon,
   laceIcon,
-  namiIcon,
   peer_connectIcon,
   beginIcon,
   vesprIcon,
@@ -53,20 +48,9 @@ export type WalletConfig = {
   appStoreUrl?: string;
   hasCIP158Support?: boolean;
   mobileDeepLinkPrefix?: string;
-
-  // Closed wallets, only listed for users who still have them installed
-  retired?: boolean;
 };
 
 export const walletRegistry: WalletConfig[] = [
-  {
-    key: 'nami',
-    displayName: 'Nami',
-    icon: namiIcon,
-    chromeExtensionId: 'lpfcbjknijpeeillifnkikgncikgfhdo',
-    chromeExtensionName: 'nami',
-    retired: true, // merged into Lace
-  },
   {
     key: 'typhoncip30',
     displayName: 'Typhon',
@@ -126,28 +110,6 @@ export const walletRegistry: WalletConfig[] = [
     appStoreUrl:
       'https://apps.apple.com/us/app/begin-bitcoin-cardano-wallet/id1642488837',
     hasCIP158Support: false,
-  },
-  {
-    key: 'yoroi',
-    displayName: 'Yoroi',
-    icon: yoroiIcon,
-    chromeExtensionId: 'ffnbelfdoeiohenkjibnmadjiehjhajb',
-    chromeExtensionName: 'yoroi',
-    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.emurgo',
-    appStoreUrl:
-      'https://apps.apple.com/us/app/emurgos-yoroi-cardano-wallet/id1447326389',
-    hasCIP158Support: false,
-    // renamed to SecondFi, https://kb.secondfi.io/en/article/secondfi-is-ceasing-operations-1xp4wb9/
-    retired: true,
-  },
-  {
-    key: 'flint',
-    displayName: 'Flint',
-    icon: flintIcon,
-    chromeExtensionId: 'hnhobjmcibchnmglfbldbfabcgaknlkj',
-    chromeExtensionName: 'flint-wallet',
-    mobileDeepLinkPrefix: 'https://flint-wallet.app.link/browse?dappUrl=',
-    retired: true, // https://flint-wallet.com
   },
   {
     key: '1am',

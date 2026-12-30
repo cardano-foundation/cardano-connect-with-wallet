@@ -2,12 +2,9 @@ import { describe, it, expect } from 'vitest';
 import { walletRegistry, getWalletConfig } from '../wallets';
 
 const ALL_WALLETS = [
-  'nami',
   'eternl',
   'vespr',
   'begin',
-  'yoroi',
-  'flint',
   'lace',
   'nufi',
   'gerowallet',
@@ -51,20 +48,6 @@ describe('walletRegistry', () => {
 
   it('non-CIP-158 mobile wallets do not have hasCIP158Support: true', () => {
     expect(getWalletConfig('begin')?.hasCIP158Support).not.toBe(true);
-    expect(getWalletConfig('yoroi')?.hasCIP158Support).not.toBe(true);
-  });
-
-  it('flint uses mobileDeepLinkPrefix instead of CIP-158', () => {
-    const flint = getWalletConfig('flint');
-    expect(flint?.mobileDeepLinkPrefix).toBeTruthy();
-    expect(flint?.hasCIP158Support).toBeFalsy();
-  });
-
-  it('flint is not in nativeWallets (no playStoreUrl / appStoreUrl)', () => {
-    const flint = getWalletConfig('flint');
-    // Flint navigates via mobileDeepLinkPrefix, not app store URLs
-    expect(flint?.playStoreUrl).toBeFalsy();
-    expect(flint?.appStoreUrl).toBeFalsy();
   });
 
   it('mobile wallets with app store URLs have both Play Store and App Store', () => {
@@ -96,7 +79,7 @@ describe('getWalletConfig', () => {
 
   it('is case-insensitive', () => {
     expect(getWalletConfig('ETERNL')).toBe(getWalletConfig('eternl'));
-    expect(getWalletConfig('Nami')).toBe(getWalletConfig('nami'));
+    expect(getWalletConfig('Vespr')).toBe(getWalletConfig('vespr'));
     expect(getWalletConfig('TyphonCIP30')).toBe(getWalletConfig('typhoncip30'));
   });
 
@@ -106,13 +89,6 @@ describe('getWalletConfig', () => {
 
   it('typhoncip30 displayName is Typhon (not TyphonCIP30)', () => {
     expect(getWalletConfig('typhoncip30')?.displayName).toBe('Typhon');
-  });
-
-  it('nami shares the lace icon (nami is now part of Lace)', () => {
-    const nami = getWalletConfig('nami');
-    const lace = getWalletConfig('lace');
-    expect(nami?.icon).toBeDefined();
-    expect(nami?.icon).toBe(lace?.icon);
   });
 
   it('eternl has Play Store and App Store URLs', () => {

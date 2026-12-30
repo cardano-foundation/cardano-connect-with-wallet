@@ -112,7 +112,7 @@ test('renders an afterComponent below the button', async ({ mount }) => {
 test('opens a dropdown with the configured wallet list', async ({ mount, page }) => {
   await mount(
     <ConnectWalletButton
-      supportedWallets={['NuFi', 'Vespr', 'Eternl']}
+      supportedWallets={['Nami', 'Flint', 'Eternl']}
       showUnavailableWallets={UnavailableWalletVisibility.SHOW_UNAVAILABLE as any}
       peerConnectEnabled={false}
     />,
@@ -120,8 +120,8 @@ test('opens a dropdown with the configured wallet list', async ({ mount, page })
   await page.locator('#connect-wallet-button').click();
   const menu = page.locator('#connect-wallet-menu');
   await expect(menu).toBeVisible();
-  await expect(menu).toContainText('NuFi');
-  await expect(menu).toContainText('Vespr');
+  await expect(menu).toContainText('Nami');
+  await expect(menu).toContainText('Flint');
   await expect(menu).toContainText('Eternl');
 });
 
@@ -152,7 +152,7 @@ test('hides P2P Wallet option when peerConnectEnabled is false', async ({ mount,
 test('only shows wallets in the supportedWallets list', async ({ mount, page }) => {
   await mount(
     <ConnectWalletButton
-      supportedWallets={['Eternl', 'NuFi']}
+      supportedWallets={['Eternl', 'Nami']}
       showUnavailableWallets={UnavailableWalletVisibility.SHOW_UNAVAILABLE as any}
       peerConnectEnabled={false}
     />,
@@ -160,7 +160,7 @@ test('only shows wallets in the supportedWallets list', async ({ mount, page }) 
   await page.locator('#connect-wallet-button').click();
   const menu = page.locator('#connect-wallet-menu');
   await expect(menu).toContainText('Eternl');
-  await expect(menu).toContainText('NuFi');
+  await expect(menu).toContainText('Nami');
   await expect(menu).not.toContainText('Lace');
   await expect(menu).not.toContainText('Yoroi');
 });
@@ -191,30 +191,6 @@ test('shows no wallet items in the menu when HIDE_UNAVAILABLE and nothing instal
   // HIDE_UNAVAILABLE shows only installed wallets, so the menu will be empty.
   await page.locator('#connect-wallet-button').click();
   await expect(page.locator('#connect-wallet-menu')).not.toContainText('Eternl');
-});
-
-test('does not offer closed wallets that are not installed', async ({ mount, page }) => {
-  await mount(
-    <ConnectWalletButton
-      showUnavailableWallets={UnavailableWalletVisibility.SHOW_UNAVAILABLE as any}
-      peerConnectEnabled={false}
-    />,
-  );
-  await page.locator('#connect-wallet-button').click();
-  const menu = page.locator('#connect-wallet-menu');
-  await expect(menu).toContainText('Eternl');
-  await expect(menu).not.toContainText('Yoroi');
-  await expect(menu).not.toContainText('Flint');
-  await expect(menu).not.toContainText('Nami');
-});
-
-test('still offers a closed wallet that is installed', async ({ mount, page }) => {
-  await mount(<ConnectWalletButton peerConnectEnabled={false} />);
-  await page.evaluate(() => {
-    (window as any).cardano = { yoroi: { enable: async () => ({}) } };
-  });
-  await page.locator('#connect-wallet-button').click();
-  await expect(page.locator('#connect-wallet-menu')).toContainText('Yoroi');
 });
 
 // ── Connect / disconnect flow ─────────────────────────────────────────────────
@@ -384,7 +360,7 @@ test('marks desktop-only wallets as "Desktop Only" on mobile', async ({ mount, p
 
   await mount(
     <ConnectWalletButton
-      supportedWallets={['NuFi', 'Lace', 'Eternl']}
+      supportedWallets={['Nami', 'Lace', 'Eternl']}
       showUnavailableWallets={UnavailableWalletVisibility.SHOW_UNAVAILABLE as any}
       peerConnectEnabled={false}
     />,

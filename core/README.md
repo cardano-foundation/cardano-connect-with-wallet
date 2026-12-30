@@ -93,7 +93,7 @@ import {
 const isMobile = checkIsMobile();
 
 // list of wallet names that have a native mobile app
-// ['flint', 'eternl', 'vespr', 'begin', 'yoroi']
+// ['eternl', 'vespr', 'begin']
 console.log(mobileWallets);
 
 // per-wallet metadata including app store URLs and CIP-158 support flag
@@ -101,7 +101,6 @@ console.log(mobileWallets);
 //   eternl: { playStoreUrl, appStoreUrl, walletName, hasCIP158Support: true },
 //   vespr:  { playStoreUrl, appStoreUrl, walletName, hasCIP158Support: true },
 //   begin:  { playStoreUrl, appStoreUrl, walletName, hasCIP158Support: false },
-//   yoroi:  { playStoreUrl, appStoreUrl, walletName, hasCIP158Support: false },
 // }
 console.log(nativeWallets);
 ```

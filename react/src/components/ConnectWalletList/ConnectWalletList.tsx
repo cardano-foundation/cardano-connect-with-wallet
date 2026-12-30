@@ -28,10 +28,7 @@ import { getMobileOS } from '../../common';
 
 const ConnectWalletList = ({
   supportedWallets = [
-    'Flint',
-    'Nami',
     'Eternl',
-    'Yoroi',
     'NuFi',
     'Lace',
     'TyphonCip30',

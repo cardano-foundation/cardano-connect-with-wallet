@@ -13,10 +13,7 @@ class CardanoConnectWallet {
       peerConnectEnabled = false,
       showUnavailableWallets = undefined,
       supportedWallets = [
-        'Flint',
-        'Nami',
         'Eternl',
-        'Yoroi',
         'Typhon',
         'NuFi',
         'Lace',
@@ -241,9 +238,7 @@ class CardanoConnectWallet {
 
     if (availableWallets.length === 0) {
       const label = `Please install a wallet browser extension (${Core.formatSupportedWallets(
-        this.supportedWallets.filter(
-          (wallet) => !Core.getWalletConfig(wallet)?.retired
-        )
+        this.supportedWallets
       )} are supported)`;
 
       this.menu.appendChild(

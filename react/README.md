@@ -40,9 +40,9 @@ import { ConnectWalletButton } from '@cardano-foundation/cardano-connect-with-wa
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `label` | `string \| ReactNode` | `'Connect Wallet'` | Button label when no wallet is connected |
-| `supportedWallets` | `string[]` | Eternl, Lace, NuFi... | Wallets shown in the dropdown. Closed wallets are only shown if installed |
+| `supportedWallets` | `string[]` | Eternl, NuFi, Lace... | Wallets shown in the dropdown |
 | `showUnavailableWallets` | `UnavailableWalletVisibility` | `SHOW_UNAVAILABLE_ON_MOBILE` | Controls which wallets are listed |
-| `alwaysVisibleWallets` | `string[]` | `[]` | Wallets always shown regardless of install state, except closed ones |
+| `alwaysVisibleWallets` | `string[]` | `[]` | Wallets always shown regardless of install state |
 | `primaryColor` | `string` | `'#0538AF'` | Accent color for the button and menu |
 | `borderRadius` | `number` | `15` | Border radius in pixels |
 | `showAccountBalance` | `boolean` | `false` | Show ADA balance instead of stake address |

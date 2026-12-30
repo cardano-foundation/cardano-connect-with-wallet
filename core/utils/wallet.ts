@@ -58,10 +58,6 @@ export const mobileWallets: string[] = walletRegistry
   )
   .map((w) => w.key);
 
-// Flint uses its own deep-link scheme; read it from the registry so it stays in sync.
-export const flintDeepLink =
-  getWalletConfig('flint')?.mobileDeepLinkPrefix ?? '';
-
 export const chromeStoreUrl = 'https://chrome.google.com/webstore/detail/';
 
 // Per-wallet mobile metadata, derived from the registry.

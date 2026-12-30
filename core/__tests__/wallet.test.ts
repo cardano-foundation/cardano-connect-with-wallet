@@ -3,7 +3,6 @@ import {
   generateCip158DeepLink,
   mobileWallets,
   nativeWallets,
-  flintDeepLink,
   chromeStoreUrl,
   isWalletInstalled,
 } from '../utils/wallet';
@@ -56,13 +55,13 @@ describe('generateCip158DeepLink', () => {
 // --------------------------------------------------------------------------
 describe('mobileWallets', () => {
   it('includes all expected mobile wallets', () => {
-    for (const key of ['eternl', 'vespr', 'begin', 'yoroi', 'flint']) {
+    for (const key of ['eternl', 'vespr', 'begin']) {
       expect(mobileWallets, `expected "${key}" in mobileWallets`).toContain(key);
     }
   });
 
   it('does not include desktop-only wallets', () => {
-    for (const key of ['nami', 'lace', 'nufi', 'typhoncip30', 'gerowallet']) {
+    for (const key of ['lace', 'nufi', 'typhoncip30', 'gerowallet']) {
       expect(mobileWallets, `"${key}" should not be in mobileWallets`).not.toContain(key);
     }
   });
@@ -78,8 +77,8 @@ describe('mobileWallets', () => {
 // nativeWallets
 // --------------------------------------------------------------------------
 describe('nativeWallets', () => {
-  it('includes eternl, vespr, begin and yoroi', () => {
-    for (const key of ['eternl', 'vespr', 'begin', 'yoroi']) {
+  it('includes eternl, vespr and begin', () => {
+    for (const key of ['eternl', 'vespr', 'begin']) {
       expect(nativeWallets[key], `expected "${key}" entry in nativeWallets`).toBeDefined();
     }
   });
@@ -96,10 +95,6 @@ describe('nativeWallets', () => {
     expect(nativeWallets['begin'].hasCIP158Support).toBe(false);
   });
 
-  it('yoroi has hasCIP158Support: false', () => {
-    expect(nativeWallets['yoroi'].hasCIP158Support).toBe(false);
-  });
-
   it('every entry has playStoreUrl and appStoreUrl', () => {
     for (const [key, wallet] of Object.entries(nativeWallets)) {
       expect(wallet.playStoreUrl, `${key} missing playStoreUrl`).toBeTruthy();
@@ -111,19 +106,6 @@ describe('nativeWallets', () => {
     for (const [key, wallet] of Object.entries(nativeWallets)) {
       expect(wallet.walletName, `${key} missing walletName`).toBeTruthy();
     }
-  });
-
-  it('flint is NOT in nativeWallets (it uses mobileDeepLinkPrefix instead)', () => {
-    expect(nativeWallets['flint']).toBeUndefined();
-  });
-});
-
-// --------------------------------------------------------------------------
-// flintDeepLink
-// --------------------------------------------------------------------------
-describe('flintDeepLink', () => {
-  it('is the Flint browse deep link base URL', () => {
-    expect(flintDeepLink).toBe('https://flint-wallet.app.link/browse?dappUrl=');
   });
 });
 
