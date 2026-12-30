@@ -76,7 +76,7 @@ describe('checkIsMobile', () => {
 // estimateAvailableWallets
 // --------------------------------------------------------------------------
 describe('estimateAvailableWallets', () => {
-  const supported = ['Eternl', 'Nami', 'Lace'];
+  const supported = ['Eternl', 'NuFi', 'Lace'];
   const installed = ['eternl', 'lace'];
 
   describe('HIDE_UNAVAILABLE', () => {
@@ -89,8 +89,8 @@ describe('estimateAvailableWallets', () => {
       );
       expect(result).toContain('eternl');
       expect(result).toContain('lace');
-      expect(result).not.toContain('nami');
-      expect(result).not.toContain('Nami');
+      expect(result).not.toContain('nufi');
+      expect(result).not.toContain('NuFi');
     });
 
     it('returns an empty list when nothing is installed', () => {
@@ -113,7 +113,7 @@ describe('estimateAvailableWallets', () => {
         installed,
       );
       expect(result).toContain('Eternl');
-      expect(result).toContain('Nami');
+      expect(result).toContain('NuFi');
       expect(result).toContain('Lace');
     });
   });
@@ -129,7 +129,7 @@ describe('estimateAvailableWallets', () => {
       );
       expect(result).toContain('eternl');
       expect(result).toContain('lace');
-      expect(result).not.toContain('nami');
+      expect(result).not.toContain('nufi');
     });
 
     it('returns all supported wallets on mobile', () => {
@@ -143,9 +143,36 @@ describe('estimateAvailableWallets', () => {
         installed,
       );
       expect(result).toContain('Eternl');
-      expect(result).toContain('Nami');
+      expect(result).toContain('NuFi');
       expect(result).toContain('Lace');
       vi.unstubAllGlobals();
+    });
+  });
+
+  describe('retired wallets', () => {
+    const { SHOW_UNAVAILABLE } = UnavailableWalletVisibility;
+
+    it.each(['Nami', 'Yoroi', 'Flint'])(
+      '%s is not offered unless it is installed',
+      (wallet) => {
+        const key = wallet.toLowerCase();
+
+        expect(
+          estimateAvailableWallets([wallet, 'Eternl'], SHOW_UNAVAILABLE, [], []),
+        ).toEqual(['Eternl']);
+        expect(
+          estimateAvailableWallets([wallet], SHOW_UNAVAILABLE, [wallet], []),
+        ).toEqual([]);
+        expect(
+          estimateAvailableWallets([wallet], SHOW_UNAVAILABLE, [], [key]),
+        ).toEqual([wallet]);
+      },
+    );
+
+    it('unknown wallets are not affected', () => {
+      expect(
+        estimateAvailableWallets(['SomeWallet'], SHOW_UNAVAILABLE, [], []),
+      ).toEqual(['SomeWallet']);
     });
   });
 

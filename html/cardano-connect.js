@@ -241,7 +241,9 @@ class CardanoConnectWallet {
 
     if (availableWallets.length === 0) {
       const label = `Please install a wallet browser extension (${Core.formatSupportedWallets(
-        this.supportedWallets
+        this.supportedWallets.filter(
+          (wallet) => !Core.getWalletConfig(wallet)?.retired
+        )
       )} are supported)`;
 
       this.menu.appendChild(

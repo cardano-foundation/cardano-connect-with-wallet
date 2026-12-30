@@ -72,28 +72,28 @@ test('renders a list container', async ({ mount, page }) => {
 test('renders wallet items from the supportedWallets list', async ({ mount, page }) => {
   await mount(
     <ConnectWalletList
-      supportedWallets={['Nami', 'Flint', 'Eternl']}
+      supportedWallets={['NuFi', 'Vespr', 'Eternl']}
       showUnavailableWallets={UnavailableWalletVisibility.SHOW_UNAVAILABLE as any}
       peerConnectEnabled={false}
     />,
   );
   const list = page.locator('[data-testid="connect-wallet-list"]');
-  await expect(list).toContainText('Nami');
-  await expect(list).toContainText('Flint');
+  await expect(list).toContainText('NuFi');
+  await expect(list).toContainText('Vespr');
   await expect(list).toContainText('Eternl');
 });
 
 test('only shows wallets in the supportedWallets list', async ({ mount, page }) => {
   await mount(
     <ConnectWalletList
-      supportedWallets={['Eternl', 'Nami']}
+      supportedWallets={['Eternl', 'NuFi']}
       showUnavailableWallets={UnavailableWalletVisibility.SHOW_UNAVAILABLE as any}
       peerConnectEnabled={false}
     />,
   );
   const list = page.locator('[data-testid="connect-wallet-list"]');
   await expect(list).toContainText('Eternl');
-  await expect(list).toContainText('Nami');
+  await expect(list).toContainText('NuFi');
   await expect(list).not.toContainText('Lace');
   await expect(list).not.toContainText('Yoroi');
 });
@@ -176,7 +176,7 @@ test('calls onConnectError when wallet connection fails', async ({ mount, page }
 test('hides unavailable wallets with HIDE_UNAVAILABLE', async ({ mount, page }) => {
   await mount(
     <ConnectWalletList
-      supportedWallets={['Nami', 'Eternl']}
+      supportedWallets={['NuFi', 'Eternl']}
       showUnavailableWallets={UnavailableWalletVisibility.HIDE_UNAVAILABLE as any}
       peerConnectEnabled={false}
     />,
@@ -185,20 +185,20 @@ test('hides unavailable wallets with HIDE_UNAVAILABLE', async ({ mount, page }) 
   await injectMockWallet(page);
   const list = page.locator('[data-testid="connect-wallet-list"]');
   await expect(list).toContainText('Eternl', { timeout: 3000 });
-  await expect(list).not.toContainText('Nami');
+  await expect(list).not.toContainText('NuFi');
 });
 
 test('shows all wallets with SHOW_UNAVAILABLE even when not installed', async ({ mount, page }) => {
   await mount(
     <ConnectWalletList
-      supportedWallets={['Nami', 'Eternl']}
+      supportedWallets={['NuFi', 'Eternl']}
       showUnavailableWallets={UnavailableWalletVisibility.SHOW_UNAVAILABLE as any}
       peerConnectEnabled={false}
     />,
   );
   const list = page.locator('[data-testid="connect-wallet-list"]');
   await expect(list).toContainText('Eternl');
-  await expect(list).toContainText('Nami');
+  await expect(list).toContainText('NuFi');
 });
 
 // ── Mobile viewport ───────────────────────────────────────────────────────────
@@ -215,7 +215,7 @@ test('marks desktop-only wallets as "Desktop Only" on mobile', async ({ mount, p
 
   await mount(
     <ConnectWalletList
-      supportedWallets={['Nami', 'Lace', 'Eternl']}
+      supportedWallets={['NuFi', 'Lace', 'Eternl']}
       showUnavailableWallets={UnavailableWalletVisibility.SHOW_UNAVAILABLE as any}
       peerConnectEnabled={false}
     />,

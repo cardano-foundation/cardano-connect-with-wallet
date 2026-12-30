@@ -27,10 +27,12 @@ This repository provides JavaScript/TypeScript helpers and React components that
 ### Supported Wallets
 
 **Desktop (browser extension)**
-Eternl · Nami · Yoroi · Typhon · Flint · NuFi · Lace · GeroWallet · Vespr · Begin
+Eternl · Typhon · NuFi · Lace · GeroWallet · Vespr · Begin
 
 **Mobile (native app)**
-Eternl · Vespr · Begin · Yoroi · Flint
+Eternl · Vespr · Begin
+
+Nami, Yoroi (SecondFi) and Flint have closed. They are only listed for users who still have them installed.
 
 Mobile wallets that implement [CIP-158](https://github.com/cardano-foundation/CIPs/pull/1058) (currently **Eternl** and **Vespr**) are opened via a `web+cardano://` deep link so the wallet's in-app browser loads the dApp directly. For other mobile wallets the user is redirected to the App Store or Play Store if the app is not already installed.
 
@@ -47,7 +49,7 @@ import { ConnectWalletButton } from '@cardano-foundation/cardano-connect-with-wa
 
 // Desktop + mobile, CIP-158 deep links enabled by default
 <ConnectWalletButton
-  supportedWallets={['Eternl', 'Nami', 'Yoroi', 'Vespr']}
+  supportedWallets={['Eternl', 'Lace', 'Vespr', 'Begin']}
   onConnect={(walletName) => console.log('connected:', walletName)}
 />
 
@@ -138,6 +140,7 @@ No other file needs to change.
 | `appStoreUrl` | no | Apple App Store URL for the mobile app |
 | `hasCIP158Support` | no | `true` if the app handles `web+cardano://browse/v1?uri=...` deep links ([CIP-158](https://github.com/cardano-foundation/CIPs/pull/1058)) |
 | `mobileDeepLinkPrefix` | no | Custom deep-link prefix (legacy); the current page URL is percent-encoded and appended |
+| `retired` | no | `true` if the wallet has closed; it is then only listed for users who still have it installed |
 
 ### How mobile deep links work
 

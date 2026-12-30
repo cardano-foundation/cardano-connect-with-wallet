@@ -24,6 +24,8 @@
  * | `hasCIP158Support`     | –        | `true` if the wallet supports CIP-158 in-app browser deep links  |
  * | `mobileDeepLinkPrefix` | –        | Custom deep-link prefix (legacy Flint-style); appended with the  |
  * |                        |          | percent-encoded current page URL                                  |
+ * | `retired`              | –        | `true` if the wallet has closed; it is then only listed for users |
+ * |                        |          | who still have it installed                                       |
  */
 
 import {
@@ -51,6 +53,9 @@ export type WalletConfig = {
   appStoreUrl?: string;
   hasCIP158Support?: boolean;
   mobileDeepLinkPrefix?: string;
+
+  // Closed wallets, only listed for users who still have them installed
+  retired?: boolean;
 };
 
 export const walletRegistry: WalletConfig[] = [
@@ -60,6 +65,7 @@ export const walletRegistry: WalletConfig[] = [
     icon: namiIcon,
     chromeExtensionId: 'lpfcbjknijpeeillifnkikgncikgfhdo',
     chromeExtensionName: 'nami',
+    retired: true, // merged into Lace
   },
   {
     key: 'typhoncip30',
@@ -131,6 +137,8 @@ export const walletRegistry: WalletConfig[] = [
     appStoreUrl:
       'https://apps.apple.com/us/app/emurgos-yoroi-cardano-wallet/id1447326389',
     hasCIP158Support: false,
+    // renamed to SecondFi, https://kb.secondfi.io/en/article/secondfi-is-ceasing-operations-1xp4wb9/
+    retired: true,
   },
   {
     key: 'flint',
@@ -139,6 +147,7 @@ export const walletRegistry: WalletConfig[] = [
     chromeExtensionId: 'hnhobjmcibchnmglfbldbfabcgaknlkj',
     chromeExtensionName: 'flint-wallet',
     mobileDeepLinkPrefix: 'https://flint-wallet.app.link/browse?dappUrl=',
+    retired: true, // https://flint-wallet.com
   },
   {
     key: '1am',

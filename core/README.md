@@ -61,7 +61,7 @@ Wallet.removeEventListener: void;
 Wallet.startInjectWalletListener(): void;
 Wallet.stopInjectWalletListener(): void;
 
-// Connect or disconnect a wallet by name e.g. 'yoroi', 'eternl', 'flint', etc.
+// Connect or disconnect a wallet by name e.g. 'eternl', 'lace', 'vespr', etc.
 Wallet.connectToWallet(walletName: string, networkType: NetworkType, retries?: number, retryIntervalInMs?: number): Promise<void>;
 Wallet.connect(walletName: string, network: NetworkType, onConnect?: () => void | undefined, onError?: (code: Error) => void): Promise<void>;
 Wallet.disconnect(): void;
@@ -133,7 +133,7 @@ import {
 
 // Returns the filtered list of wallets to display
 const wallets = estimateAvailableWallets(
-  ['Eternl', 'Nami', 'Yoroi'],
+  ['Eternl', 'Lace', 'Vespr'],
   UnavailableWalletVisibility.SHOW_UNAVAILABLE_ON_MOBILE, // default
   [], // alwaysVisibleWallets
   installedExtensions,
@@ -150,8 +150,8 @@ const icon = getWalletIcon('eternl');
 // Returns true when window.cardano[walletName] exists
 const installed = isWalletInstalled('eternl');
 
-// Returns a human-readable comma-separated list e.g. "Eternl, Nami, Yoroi"
-const label = formatSupportedWallets(['Eternl', 'Nami', 'Yoroi']);
+// Returns a human-readable comma-separated list e.g. "Eternl, Lace or Vespr"
+const label = formatSupportedWallets(['Eternl', 'Lace', 'Vespr']);
 ```
 
 ### Error Classes
