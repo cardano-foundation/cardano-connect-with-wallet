@@ -22,16 +22,13 @@
  * | `playStoreUrl`         | –        | Google Play Store URL for the mobile app                         |
  * | `appStoreUrl`          | –        | Apple App Store URL for the mobile app                           |
  * | `hasCIP158Support`     | –        | `true` if the wallet supports CIP-158 in-app browser deep links  |
- * | `mobileDeepLinkPrefix` | –        | Custom deep-link prefix (legacy Flint-style); appended with the  |
+ * | `mobileDeepLinkPrefix` | –        | Custom deep-link prefix; appended with the                       |
  * |                        |          | percent-encoded current page URL                                  |
  */
 
 import {
-  flintIcon,
-  yoroiIcon,
   eternlIcon,
   laceIcon,
-  namiIcon,
   peer_connectIcon,
   beginIcon,
   vesprIcon,
@@ -54,13 +51,6 @@ export type WalletConfig = {
 };
 
 export const walletRegistry: WalletConfig[] = [
-  {
-    key: 'nami',
-    displayName: 'Nami',
-    icon: namiIcon,
-    chromeExtensionId: 'lpfcbjknijpeeillifnkikgncikgfhdo',
-    chromeExtensionName: 'nami',
-  },
   {
     key: 'typhoncip30',
     displayName: 'Typhon',
@@ -120,25 +110,6 @@ export const walletRegistry: WalletConfig[] = [
     appStoreUrl:
       'https://apps.apple.com/us/app/begin-bitcoin-cardano-wallet/id1642488837',
     hasCIP158Support: false,
-  },
-  {
-    key: 'yoroi',
-    displayName: 'Yoroi',
-    icon: yoroiIcon,
-    chromeExtensionId: 'ffnbelfdoeiohenkjibnmadjiehjhajb',
-    chromeExtensionName: 'yoroi',
-    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.emurgo',
-    appStoreUrl:
-      'https://apps.apple.com/us/app/emurgos-yoroi-cardano-wallet/id1447326389',
-    hasCIP158Support: false,
-  },
-  {
-    key: 'flint',
-    displayName: 'Flint',
-    icon: flintIcon,
-    chromeExtensionId: 'hnhobjmcibchnmglfbldbfabcgaknlkj',
-    chromeExtensionName: 'flint-wallet',
-    mobileDeepLinkPrefix: 'https://flint-wallet.app.link/browse?dappUrl=',
   },
   {
     key: '1am',

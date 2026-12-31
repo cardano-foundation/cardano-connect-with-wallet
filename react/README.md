@@ -29,7 +29,7 @@ A single button that opens a dropdown listing available wallets. On mobile it ha
 import { ConnectWalletButton } from '@cardano-foundation/cardano-connect-with-wallet';
 
 <ConnectWalletButton
-  supportedWallets={['Eternl', 'Nami', 'Yoroi', 'Vespr', 'Begin']}
+  supportedWallets={['Eternl', 'Lace', 'Vespr', 'Begin']}
   onConnect={(walletName) => console.log('connected:', walletName)}
   onDisconnect={() => console.log('disconnected')}
 />
@@ -40,7 +40,7 @@ import { ConnectWalletButton } from '@cardano-foundation/cardano-connect-with-wa
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `label` | `string \| ReactNode` | `'Connect Wallet'` | Button label when no wallet is connected |
-| `supportedWallets` | `string[]` | Eternl, Nami, Yoroi... | Wallets shown in the dropdown |
+| `supportedWallets` | `string[]` | Eternl, NuFi, Lace... | Wallets shown in the dropdown |
 | `showUnavailableWallets` | `UnavailableWalletVisibility` | `SHOW_UNAVAILABLE_ON_MOBILE` | Controls which wallets are listed |
 | `alwaysVisibleWallets` | `string[]` | `[]` | Wallets always shown regardless of install state |
 | `primaryColor` | `string` | `'#0538AF'` | Accent color for the button and menu |
@@ -127,7 +127,7 @@ On mobile devices the library automatically adapts its behavior:
 
 **Wallets with [CIP-158](https://github.com/cardano-foundation/CIPs/pull/1058) support** (Eternl, Vespr): tapping the wallet fires a `web+cardano://browse/v1?uri=<encoded_url>` deep link. If the wallet app is installed it opens its in-app browser with the CIP-30 API already injected. If the app is not installed the user is redirected to the App Store or Play Store after a 2.5 s timeout.
 
-**Other mobile wallets** (Begin, Yoroi, Flint): tapping redirects directly to the appropriate app store if the wallet is not already injected.
+**Other mobile wallets** (Begin): tapping redirects directly to the appropriate app store if the wallet is not already injected.
 
 To opt out of CIP-158 deep links set `cip158Enabled={false}` on either component.
 

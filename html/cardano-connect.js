@@ -13,10 +13,7 @@ class CardanoConnectWallet {
       peerConnectEnabled = false,
       showUnavailableWallets = undefined,
       supportedWallets = [
-        'Flint',
-        'Nami',
         'Eternl',
-        'Yoroi',
         'Typhon',
         'NuFi',
         'Lace',

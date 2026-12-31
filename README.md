@@ -27,10 +27,10 @@ This repository provides JavaScript/TypeScript helpers and React components that
 ### Supported Wallets
 
 **Desktop (browser extension)**
-Eternl · Nami · Yoroi · Typhon · Flint · NuFi · Lace · GeroWallet · Vespr · Begin
+Eternl · Typhon · NuFi · Lace · GeroWallet · Vespr · Begin
 
 **Mobile (native app)**
-Eternl · Vespr · Begin · Yoroi · Flint
+Eternl · Vespr · Begin
 
 Mobile wallets that implement [CIP-158](https://github.com/cardano-foundation/CIPs/pull/1058) (currently **Eternl** and **Vespr**) are opened via a `web+cardano://` deep link so the wallet's in-app browser loads the dApp directly. For other mobile wallets the user is redirected to the App Store or Play Store if the app is not already installed.
 
@@ -47,7 +47,7 @@ import { ConnectWalletButton } from '@cardano-foundation/cardano-connect-with-wa
 
 // Desktop + mobile, CIP-158 deep links enabled by default
 <ConnectWalletButton
-  supportedWallets={['Eternl', 'Nami', 'Yoroi', 'Vespr']}
+  supportedWallets={['Eternl', 'Lace', 'Vespr']}
   onConnect={(walletName) => console.log('connected:', walletName)}
 />
 
@@ -144,7 +144,7 @@ No other file needs to change.
 When a user on a mobile device taps a wallet button:
 
 1. If the wallet extension is already injected (in-app browser), it connects directly.
-2. If `mobileDeepLinkPrefix` is set, the user is redirected to that prefix with the current URL appended (used by Flint).
+2. If `mobileDeepLinkPrefix` is set, the user is redirected to that prefix with the current URL appended.
 3. If `hasCIP158Support: true` and `cip158Enabled` is not set to `false` on the component, a `web+cardano://browse/v1?uri=<encoded_url>` deep link is fired. If the wallet app opens within 2.5 s the app store redirect is cancelled; otherwise the user is sent to the Play Store or App Store.
 4. Otherwise the user is redirected straight to the Play Store or App Store.
 
