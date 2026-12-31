@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.2.14](https://github.com/cardano-foundation/cardano-connect-with-wallet/compare/cardano-connect-with-wallet-core-v0.2.13...cardano-connect-with-wallet-core-v0.2.14) (2026-12-31)
+
+
+### Features
+
+* expose signTx, submitTx and the full CIP-30 API ([30e8579](https://github.com/cardano-foundation/cardano-connect-with-wallet/commit/30e8579cbaf2983d4f44d55d3ed1f4d543d626ef))
+
+
+### Bug Fixes
+
+* commit wallet session before notifying observers ([d4e7ef6](https://github.com/cardano-foundation/cardano-connect-with-wallet/commit/d4e7ef603622444155458d84410e7793c1e81446))
+* encode messages as UTF-8 before signing ([b95cfd2](https://github.com/cardano-foundation/cardano-connect-with-wallet/commit/b95cfd208d0b680f4d577767ad37ff01f77b0fda))
+* remove the closed wallets from the library ([cbc6720](https://github.com/cardano-foundation/cardano-connect-with-wallet/commit/cbc672032a6f63a32459374c272e39bdeebff65e))
+* stop offering closed wallets that are not installed ([2940c8d](https://github.com/cardano-foundation/cardano-connect-with-wallet/commit/2940c8dbe1e9dfae78f0d9e586cb93d44adcdbdd))
+
 ## [0.2.13](https://github.com/cardano-foundation/cardano-connect-with-wallet/compare/cardano-connect-with-wallet-core-v0.2.12...cardano-connect-with-wallet-core-v0.2.13) (2026-10-22)
 
 
