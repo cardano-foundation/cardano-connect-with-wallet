@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.4](https://github.com/cardano-foundation/cardano-connect-with-wallet/compare/cardano-connect-js-v0.2.3...cardano-connect-js-v0.2.4) (2026-12-31)
+
+
+### Bug Fixes
+
+* remove the closed wallets from the library ([cbc6720](https://github.com/cardano-foundation/cardano-connect-with-wallet/commit/cbc672032a6f63a32459374c272e39bdeebff65e))
+* stop offering closed wallets that are not installed ([2940c8d](https://github.com/cardano-foundation/cardano-connect-with-wallet/commit/2940c8dbe1e9dfae78f0d9e586cb93d44adcdbdd))
+
 ## [0.2.3](https://github.com/cardano-foundation/cardano-connect-with-wallet/compare/cardano-connect-js-v0.2.2...cardano-connect-js-v0.2.3) (2026-05-05)
 
 
