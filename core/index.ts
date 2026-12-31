@@ -6,9 +6,10 @@ import {
   ExtensionNotInjectedError,
   InjectWalletListener,
   WalletNotCip30CompatibleError,
+  WalletNotConnectedError,
   WalletNotInstalledError,
 } from './utils';
-import { Cip30Function, Extension, NetworkType } from './types';
+import { Extension, NetworkType, WalletApi } from './types';
 import { decode as decodeCbor } from 'cborg';
 import { Buffer } from 'buffer';
 
@@ -268,9 +269,7 @@ class Wallet {
     }
   }
 
-  private static async unwrapApi(): Promise<{
-    [key in Cip30Function]: Function;
-  }> {
+  private static async unwrapApi(): Promise<WalletApi> {
     const cardano = (window as any).cardano;
     const walletKey =
       this.lastConnectedWallet.get() === 'typhon'
@@ -554,6 +553,33 @@ class Wallet {
         )
         .map((walletExtension) => walletExtension.toLowerCase());
     }
+  }
+
+  /**
+   * Returns the CIP-30 API of the connected wallet, including the namespaces of
+   * the enabled extensions (e.g. `api.cip95`). Rejects with a
+   * WalletNotConnectedError if no wallet is connected.
+   */
+  static async getApi(): Promise<WalletApi> {
+    if (!this.enabledObserver.get() || !this.enabledWalletObserver.get()) {
+      throw new WalletNotConnectedError();
+    }
+    return this.unwrapApi();
+  }
+
+  /**
+   * Asks the user to sign a transaction. Resolves to the witness set, which has
+   * to be merged into the transaction before it is submitted.
+   */
+  static async signTx(tx: string, partialSign = false): Promise<string> {
+    const api = await this.getApi();
+    return api.signTx(tx, partialSign);
+  }
+
+  /** Submits a signed transaction and resolves to its transaction id. */
+  static async submitTx(tx: string): Promise<string> {
+    const api = await this.getApi();
+    return api.submitTx(tx);
   }
 
   static async getRewardAddresses() {

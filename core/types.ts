@@ -25,6 +25,38 @@ export enum UnavailableWalletVisibility {
 export type Extension = { cip: number };
 export type EnableOptions = { extensions: Extension[] };
 
+export type Paginate = { page: number; limit: number };
+export type DataSignature = { signature: string; key: string };
+
+/**
+ * CIP-0030: Cardano dApp-Wallet Web Bridge
+ * The API object a wallet returns from enable().
+ *
+ * Transactions, values, UTxOs and witness sets are hex-encoded CBOR. Returned
+ * addresses are hex-encoded bytes. Wallets reject with a plain
+ * `{ code: number, info: string }` object, which is usually not an instance of Error.
+ */
+export interface Cip30Api {
+  /** Optional, because wallets without extension support may not provide it. */
+  getExtensions?(): Promise<Extension[]>;
+  /** 0 is testnet, 1 is mainnet. */
+  getNetworkId(): Promise<number>;
+  /** Resolves to null if the wallet cannot reach the requested amount. */
+  getUtxos(amount?: string, paginate?: Paginate): Promise<string[] | null>;
+  /** @deprecated CIP-0030 deprecated this function and wallets may not provide it. */
+  getCollateral?(params: { amount: string | number }): Promise<string[] | null>;
+  getBalance(): Promise<string>;
+  getUsedAddresses(paginate?: Paginate): Promise<string[]>;
+  getUnusedAddresses(): Promise<string[]>;
+  getChangeAddress(): Promise<string>;
+  getRewardAddresses(): Promise<string[]>;
+  /** Resolves to the witness set only, not to the signed transaction. */
+  signTx(tx: string, partialSign?: boolean): Promise<string>;
+  signData(addr: string, payload: string): Promise<DataSignature>;
+  /** Resolves to the transaction id. */
+  submitTx(tx: string): Promise<string>;
+}
+
 /**
  * CIP-0095: Web-Wallet Bridge — Conway Ledger Era (Governance)
  * Status: Active
@@ -134,3 +166,5 @@ export type EnabledExtensionApis = {
   /** @experimental */
   cip142?: Cip142Api;
 };
+
+export type WalletApi = Cip30Api & EnabledExtensionApis;
